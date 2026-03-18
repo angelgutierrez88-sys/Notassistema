@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Notas por Cortes + Vista General</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>📌 1801-A · Control por Cortes (con Vista General)</h1>
+
+        <div id="mensaje" class="mensaje-flotante"></div>
+
+        <!-- Panel asignatura actual -->
+        <div class="panel-control">
+            <div class="selector-group">
+                <label>📖 Asignatura activa (para registro):</label>
+                <select id="selectAsignatura" onchange="cambiarAsignatura()"></select>
+            </div>
+            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                <input type="text" id="nuevaAsignatura" placeholder="Nueva asignatura" style="padding: 12px; border-radius: 40px; border: 1px solid #b4c8da; width: 220px;">
+                <button class="btn btn-exito" onclick="agregarAsignatura()">➕ Crear</button>
+                <button class="btn btn-sec" onclick="exportarDatos()">📥 Respaldo</button>
+                <button class="btn btn-sec" onclick="importarDatos()">📤 Importar</button>
+                <input type="file" id="importFile" style="display: none;" onchange="cargarArchivoRespaldo(event)">
+            </div>
+        </div>
+
+        <!-- Configuración de cortes (de la asignatura actual) -->
+        <h2>⚙️ Evaluaciones · Asignatura actual</h2>
+        <div id="cortesContainer" class="cortes-grid"></div>
+        <button class="btn" onclick="guardarEstructuraEvaluaciones()">💾 Guardar estructura</button>
+
+        <!-- Gestión de estudiantes en asignatura actual -->
+        <h2>👥 Estudiantes en esta asignatura</h2>
+        <div class="acciones-chicas">
+            <input type="text" id="cedulaNuevo" placeholder="Cédula" style="width: 120px;">
+            <input type="text" id="nombreNuevo" placeholder="Nombres" style="width: 170px;">
+            <input type="text" id="apellidoNuevo" placeholder="Apellidos" style="width: 170px;">
+            <button class="btn btn-exito" onclick="agregarEstudiante()">➕ Agregar</button>
+            <button class="btn btn-sec" onclick="restaurarEstudiantesEjemplo()">↩️ Restaurar lista ejemplo</button>
+        </div>
+
+        <!-- Tabla de notas de la asignatura actual -->
+        <h2>📋 Registro de notas · <span id="nombreAsigTabla"></span></h2>
+        <div id="tablaNotasContainer" class="tabla-wrapper">
+            <!-- Se llena con js -->
+        </div>
+        <div style="margin-top: 15px;">
+            <button class="btn" onclick="guardarTodasLasNotas()">💾 Guardar notas actuales</button>
+        </div>
+    </div>
+
+    <!-- MÓDULO DE VISUALIZACIÓN GENERAL (solo consulta) -->
+    <div class="vista-general-panel">
+        <h3 style="margin-top:0;">📊 Vista General de Datos (solo lectura)</h3>
+        <div class="mini-tabs">
+            <button class="tab-btn activo" id="tabAsignaturasBtn" onclick="mostrarPanelGeneral('asignaturas')">📚 Asignaturas</button>
+            <button class="tab-btn" id="tabTodosEstBtn" onclick="mostrarPanelGeneral('todos')">👥 Todos los estudiantes</button>
+        </div>
+
+        <div id="panelGeneralContenido">
+            <!-- Se pinta según pestaña -->
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
